@@ -45,4 +45,4 @@ Examples include **personal assistants** that coodirnate calendar, email, and CR
 Adds one extra model call per interaction because results must flow back through the main anget. This overhead provides centralized control and context isolation, but costs latancy and tokens.
 
 
-All information come from Langchaing documentation.
+All information comes from Langchaing documentation.
