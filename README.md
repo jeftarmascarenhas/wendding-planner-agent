@@ -2,6 +2,34 @@ AI Agent - Wendding Planer
 
 This is only my studies and this repostiry is in constantly evelution.
 
+## Getting started
+
+### Requirements
+- [uv](https://docs.astral.sh/uv/getting-started/installation/)
+- Python 3.12 or newer (uv can install it for you)
+- An [OpenAI](https://platform.openai.com/api-keys) API key
+- A [Tavily](https://app.tavily.com) API key, used to search for venues
+- Internet access, since flights are searched through the Kiwi MCP server (`https://mcp.kiwi.com`)
+
+### Installation
+```bash
+git clone https://github.com/jeftarmascarenhas/wendding-planner-agent.git
+cd wendding-planner-agent
+uv sync
+cp .env.example .env
+```
+
+Then fill in `.env`. Only `OPENAI_API_KEY` and `TAVILY_API_KEY` are required. To trace the agents in LangSmith, also set the `LANGSMITH_*` variables.
+
+The playlist agent reads from `src/wendding_planner/resources/Chinook.db`, a SQLite database that is already included in the repository.
+
+### Running
+```bash
+uv run wendding-planner
+```
+
+The request is currently hardcoded in `src/wendding_planner/main.py` (a wedding in Paris for 100 guests, coming from London, with jazz music). Edit that message to try other scenarios. The run prints the full agent state, including all messages, and calls paid APIs.
+
 ## Supervisor Agent and subagents Architecture
 This pattern, a supervisor agent coordinates specialized subagents by calling them as tools. The main agent maintains conversation context while subagents remain stateless.
 
