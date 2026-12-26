@@ -14,5 +14,5 @@ venue_agent = create_agent(
     You have a suggested limit of 12 web searches. Count every web_search call you make.
     After 12 searches, you should stop searching and summarize the best options you have
     found so far.
- from langchain.agents import create_agent   """
+    """
 )
